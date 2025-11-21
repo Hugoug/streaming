@@ -25,6 +25,7 @@ Si algo falla no es culpa mia.
     # always loaded
     'data': [
         'security/ir.model.access.csv',
+        'reports/usuario_report.xml',
         'views/views.xml',
         'views/templates.xml',
     ],

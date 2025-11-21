@@ -1,2 +1,4 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_streaming_streaming,streaming.streaming,model_streaming_streaming,base.group_user,1,1,1,1
+access_streaming_usuario_user,streaming.usuario.user,model_streaming_usuario,base.group_user,1,1,1,1
+access_streaming_pelicula_user,streaming.pelicula.user,model_streaming_pelicula,base.group_user,1,1,1,1
+access_streaming_valoracion_user,streaming.valoracion.user,model_streaming_valoracion,base.group_user,1,1,1,1

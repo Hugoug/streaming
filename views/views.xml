@@ -1,60 +1,146 @@
 <odoo>
-  <data>
-    <!-- explicit list view definition -->
-<!--
-    <record model="ir.ui.view" id="streaming.list">
-      <field name="name">streaming list</field>
-      <field name="model">streaming.streaming</field>
-      <field name="arch" type="xml">
-        <list>
-          <field name="name"/>
-          <field name="value"/>
-          <field name="value2"/>
-        </list>
-      </field>
-    </record>
--->
+    <data>
 
-    <!-- actions opening views on models -->
-<!--
-    <record model="ir.actions.act_window" id="streaming.action_window">
-      <field name="name">streaming window</field>
-      <field name="res_model">streaming.streaming</field>
-      <field name="view_mode">list,form</field>
-    </record>
--->
+    <!--==============VISTA USUARIO==============-->
+    <record id="view_usuario_list" model="ir.ui.view">
+            <field name="name">streaming.usuario.list</field>
+            <field name="model">streaming.usuario</field>
+            <field name="arch" type="xml">
+                <list string="Usuarios">
+                    <field name="nombreUsuario" />
+                    <field name="fechaNacimiento" />
+                    <field name="mayorDeEdad" />
+                    <field name="direccion" />
+                </list>
+            </field>
+        </record>
+        <record id="view_usuario_form" model="ir.ui.view">
+            <field name="name">streaming.usuario.form</field>
+            <field name="model">streaming.usuario</field>
+            <field name="arch" type="xml">
+                <form string="Usuario">
+                    <header>
+                        <button name="%(action_report_usuario)d"
+                            string="Peliculas usuario"
+                            type="action"
+                            class="oe_highlight"
+                            icon="fa-print" />
+                    </header>
+                    <sheet>
+                        <group>
+                            <field name="nombreUsuario" />
+                            <field name="fechaNacimiento" />
+                            <field name="mayorDeEdad" />
+                            <field name="direccion" />
+                        </group>
+                        <notebook>
+                            <page string="Peliculas Vistas">
+                                <field name="pelicula_ids" />
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
 
-    <!-- server action to the one above -->
-<!--
-    <record model="ir.actions.server" id="streaming.action_server">
-      <field name="name">streaming server</field>
-      <field name="model_id" ref="model_streaming_streaming"/>
-      <field name="state">code</field>
-      <field name="code">
-        action = {
-          "type": "ir.actions.act_window",
-          "view_mode": "list,form",
-          "res_model": model._name,
-        }
-      </field>
-    </record>
--->
 
-    <!-- Top menu item -->
-<!--
-    <menuitem name="streaming" id="streaming.menu_root"/>
--->
-    <!-- menu categories -->
-<!--
-    <menuitem name="Menu 1" id="streaming.menu_1" parent="streaming.menu_root"/>
-    <menuitem name="Menu 2" id="streaming.menu_2" parent="streaming.menu_root"/>
--->
-    <!-- actions -->
-<!--
-    <menuitem name="List" id="streaming.menu_1_list" parent="streaming.menu_1"
-              action="streaming.action_window"/>
-    <menuitem name="Server to list" id="streaming" parent="streaming.menu_2"
-              action="streaming.action_server"/>
--->
-  </data>
+    <!--==============VISTA PELICULA==============-->
+    <record id="view_pelicula_list" model="ir.ui.view">
+            <field name="name">streaming.pelicula.list</field>
+            <field name="model">streaming.pelicula</field>
+            <field name="arch" type="xml">
+                <list string="Peliculas">
+                    <field name="nombrePelicula" />
+                    <field name="fechaPelicula" />
+                    <field name="categoriaPelicula" />
+                </list>
+            </field>
+        </record>
+        <record id="view_pelicula_form" model="ir.ui.view">
+            <field name="name">streaming.pelicula.form</field>
+            <field name="model">streaming.pelicula</field>
+            <field name="arch" type="xml">
+                <form string="Pelicula">
+                    <sheet>
+                        <group>
+                            <field name="nombrePelicula" />
+                            <field name="fechaPelicula" />
+                            <field name="categoriaPelicula" />
+                        </group>
+                        <notebook>
+                            <page string="Valoraciones">
+                                <field name="valoracion_ids">
+                                    
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+    <!--==============VISTA VALORACION==============-->
+
+    <record id="view_valoracion_list" model="ir.ui.view">
+            <field name="name">streaming.valoracion.list</field>
+            <field name="model">streaming.valoracion</field>
+            <field name="arch" type="xml">
+                <list string="Valoraciones">
+                    <field name="usuario_id" />
+                    <field name="pelicula_id" />
+                    <field name="puntuacion" />
+                    <field name="fechaValoracion" />
+                    <field name="comentario" />
+                </list>
+            </field>
+        </record>
+        <record id="view_valoracion_form" model="ir.ui.view">
+            <field name="name">streaming.valoracion.form</field>
+            <field name="model">streaming.valoracion</field>
+            <field name="arch" type="xml">
+                <form string="Valoracion">
+                    <sheet>
+                        <group>
+                            <field name="usuario_id" />
+                            <field name="pelicula_id" />
+                            <field name="puntuacion" />
+                            <field name="fechaValoracion" />
+                            <field name="comentario" />
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+    <record id="action_usuario" model="ir.actions.act_window">
+            <field name="name">Usuarios</field>
+            <field name="res_model">streaming.usuario</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <record id="action_pelicula" model="ir.actions.act_window">
+            <field name="name">Peliculas</field>
+            <field name="res_model">streaming.pelicula</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <record id="action_valoracion" model="ir.actions.act_window">
+            <field name="name">Valoraciones</field>
+            <field name="res_model">streaming.valoracion</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <menuitem id="menu_streaming_root" name="Streaming" />
+
+        <menuitem id="menu_streaming_usuarios" name="Usuarios"
+            parent="menu_streaming_root" action="action_usuario" />
+
+        <menuitem id="menu_streaming_peliculas" name="Peliculas"
+            parent="menu_streaming_root" action="action_pelicula" />
+
+        <menuitem id="menu_streaming_valoraciones" name="Valoraciones"
+            parent="menu_streaming_root" action="action_valoracion" />
+    </data>
 </odoo>

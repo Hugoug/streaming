@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Acción del reporte -->
+    <record id="action_report_usuario" model="ir.actions.report">
+        <!-- Nombre del informe que se verá en el botón Imprimir -->
+        <field name="name">Informe del Usuario</field>
+
+        <!-- Nombre técnico del usuario sobre el que se genera el informe -->
+        <field name="model">streaming.usuario</field>
+
+        <!-- Tipo de reporte: puede ser qweb-pdf o qweb-html -->
+        <field name="report_type">qweb-pdf</field>
+
+        <!-- Nombre técnico de la plantilla QWeb -->
+        <field name="report_name">streaming.report_usuario</field>
+        <field name="report_file">streaming.report_usuario</field>
+
+         <!-- Enlace entre la acción y el modelo -->
+        <field name="binding_model_id" ref="streaming.model_streaming_usuario"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Plantilla QWeb del informe -->
+    <template id="report_usuario">
+        <!-- Llama a la estructura general de los reportes de Odoo -->
+        <t t-call="web.html_container">
+            <!-- Itera sobre los registros seleccionados -->
+            <t t-foreach="docs" t-as="usuario">
+                <!-- Inserta el diseño estándar con encabezado y pie -->
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <!-- Título del reporte -->
+                        <h2>Informe del Usuario: <t t-esc="usuario.nombreUsuario"/></h2>
+
+                        <!-- Ejemplo de tabla con datos -->
+                        <table class="table table-sm table-bordered" style="width:100%;">
+                            <thead>
+                                <tr>
+                                    <th>Fecha de Nacimiento</th>
+                                    <th>Mayor de Edad</th>
+                                    <th>Dirección</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><t t-esc="usuario.fechaNacimiento"/></td>
+                                    <td><t t-esc="usuario.mayorDeEdad"/></td>
+                                    <td><t t-esc="usuario.direccion"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        
+
+                        <table class="table table-sm table-bordered" style="width:100%;">
+                            <thead>
+                                <tr>
+                                    <th>Nombre de la Película</th>
+                                    <th>Fecha de Estreno</th>
+                                    <th>Categoría</th>
+                                </tr>
+                            </thead>
+                            <tbody>              
+                                    <tr t-foreach="usuario.pelicula_ids" t-as="pelicula">
+                                        <td><t t-esc="pelicula.nombrePelicula"/></td>
+                                        <td><t t-esc="pelicula.fechaPelicula"/></td>
+                                        <td><t t-esc="pelicula.categoriaPelicula"/></td>
+                                    </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>
